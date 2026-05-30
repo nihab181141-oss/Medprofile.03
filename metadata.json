@@ -1,0 +1,8 @@
+{
+  "name": "Dr. Ahmed Rahman Portfolio",
+  "description": "A premium, responsive clinical portfolio website for Dr. Ahmed Rahman - Medicine & Diabetes Specialist.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

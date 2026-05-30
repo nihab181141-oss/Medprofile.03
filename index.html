@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Premium responsive medical portfolio for Dr. Ahmed Rahman - Medicine & Diabetes Specialist" />
+  <title>Dr. Ahmed Rahman | Medicine & Diabetes Specialist</title>
+  
+  <!-- Tailwind CSS Integration -->
+  <link rel="stylesheet" href="./style.css" />
+  
+  <!-- Font Integrations: Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons Tag Injection -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-bg-offwhite text-text-dark font-sans selection:bg-primary selection:text-white antialiased">
+
+  <!-- ========================================== -->
+  <!-- 0. PRELOADER / LOADING SCREEN -->
+  <!-- ========================================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] flex items-center justify-center bg-section-bg transition-opacity duration-500">
+    <div class="relative flex flex-col items-center">
+      <!-- Heartbeat activity loader -->
+      <div class="relative w-24 h-24 flex items-center justify-center">
+        <div class="absolute inset-0 rounded-full border-4 border-primary/15 animate-ping"></div>
+        <div class="absolute inset-2 rounded-full border-4 border-accent animate-pulse flex items-center justify-center bg-white shadow-lg shadow-primary/10">
+          <i data-lucide="activity" class="w-10 h-10 text-primary"></i>
+        </div>
+      </div>
+      <p class="mt-5 font-bold text-primary text-sm tracking-widest uppercase animate-pulse">Loading Clinical Portfolio</p>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 1. NAVBAR SECTION -->
+  <!-- ========================================== -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 py-4 px-4 sm:px-6 lg:px-8 bg-primary">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Logo Branding: Doctor name left side -->
+      <a href="#home" id="nav-logo" class="flex items-center gap-2.5 group">
+        <div class="p-2 bg-white text-primary rounded-xl shadow-md group-hover:rotate-12 transition-transform duration-300 flex items-center justify-center">
+          <i data-lucide="stethoscope" class="w-6 h-6 text-[#14B8A6]"></i>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-bold text-lg leading-tight tracking-tight text-white group-hover:text-accent transition-colors">
+            Dr. Ahmed Rahman
+          </span>
+          <span class="text-[9px] font-bold tracking-widest text-[#E6F4EA]/85 uppercase leading-none mt-0.5">
+            Medicine & Diabetes Specialist
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="hidden lg:flex items-center gap-1.5 bg-white/10 backdrop-blur-md px-5 py-1 rounded-full border border-white/15">
+        <a href="#home" class="nav-link active text-sm font-semibold tracking-wide transition-all">Home</a>
+        <a href="#about" class="nav-link text-sm font-semibold tracking-wide transition-all">About</a>
+        <a href="#chambers" class="nav-link text-sm font-semibold tracking-wide transition-all">Chambers</a>
+        <a href="#policy" class="nav-link text-sm font-semibold tracking-wide transition-all">Policy</a>
+        <a href="#appointment" class="nav-link text-sm font-semibold tracking-wide transition-all">Appointment</a>
+        <a href="#faq" class="nav-link text-sm font-semibold tracking-wide transition-all">FAQ</a>
+        <a href="#contact" class="nav-link text-sm font-semibold tracking-wide transition-all">Contact</a>
+      </nav>
+
+      <!-- Desktop Book Now Outlined White CTA Button -->
+      <div class="hidden lg:block">
+        <a href="#appointment" class="inline-flex items-center gap-2 border-2 border-white/90 hover:bg-white hover:text-primary transition-all text-white font-bold text-sm px-5 py-2 rounded-xl shadow-md transform hover:scale-[1.03] active:scale-95">
+          <i data-lucide="calendar-check" class="w-4.5 h-4.5 text-[#14B8A6] group-hover:text-primary"></i>
+          Book Now
+        </a>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-toggle" type="button" class="lg:hidden p-2.5 rounded-xl text-white hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-accent/50 transition-colors" aria-label="Toggle mobile menu">
+        <i data-lucide="menu" class="w-6 h-6" id="menu-icon"></i>
+        <i data-lucide="x" class="w-6 h-6 hidden" id="close-icon"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="fixed inset-x-4 top-20 z-50 hidden lg:hidden bg-white rounded-2xl shadow-2xl border border-slate-100 p-6 animate-fade-in">
+      <div class="flex flex-col gap-2.5">
+        <a href="#home" class="mobile-nav-link active flex items-center gap-3.5 p-3 rounded-2xl text-slate-800 font-bold hover:bg-section-bg hover:text-primary transition-colors">
+          <i data-lucide="home" class="w-5 h-5 text-primary/60"></i> Home
+        </a>
+        <a href="#about" class="mobile-nav-link flex items-center gap-3.5 p-3 rounded-2xl text-slate-800 font-bold hover:bg-section-bg hover:text-primary transition-colors">
+          <i data-lucide="user" class="w-5 h-5 text-primary/60"></i> About
+        </a>
+        <a href="#chambers" class="mobile-nav-link flex items-center gap-3.5 p-3 rounded-2xl text-slate-800 font-bold hover:bg-section-bg hover:text-primary transition-colors">
+          <i data-lucide="hospital" class="w-5 h-5 text-primary/60"></i> Chambers
+        </a>
+        <a href="#policy" class="mobile-nav-link flex items-center gap-3.5 p-3 rounded-2xl text-slate-800 font-bold hover:bg-section-bg hover:text-primary transition-colors">
+          <i data-lucide="shield-check" class="w-5 h-5 text-primary/60"></i> Policy
+        </a>
+        <a href="#appointment" class="mobile-nav-link flex items-center gap-3.5 p-3 rounded-2xl text-slate-800 font-bold hover:bg-section-bg hover:text-primary transition-colors">
+          <i data-lucide="calendar-range" class="w-5 h-5 text-primary/60"></i> Appointment
+        </a>
+        <a href="#faq" class="mobile-nav-link flex items-center gap-3.5 p-3 rounded-2xl text-slate-800 font-bold hover:bg-section-bg hover:text-primary transition-colors">
+          <i data-lucide="help-circle" class="w-5 h-5 text-primary/60"></i> FAQ
+        </a>
+        <a href="#contact" class="mobile-nav-link flex items-center gap-3.5 p-3 rounded-2xl text-slate-800 font-bold hover:bg-section-bg hover:text-primary transition-colors">
+          <i data-lucide="mail" class="w-5 h-5 text-primary/60"></i> Contact
+        </a>
+
+        <div class="h-[1px] bg-slate-100 my-2"></div>
+
+        <a href="tel:01712345678" class="flex items-center justify-center gap-2.5 bg-primary text-white font-extrabold py-3 px-5 rounded-2xl shadow-lg hover:bg-primary-hover active:scale-95 transition-all text-center">
+          <i data-lucide="phone-call" class="w-5 h-5 text-accent animate-bounce"></i> Call Assistant
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================== -->
+  <!-- 2. HERO SECTION -->
+  <!-- ========================================== -->
+  <section id="home" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-primary/10 via-primary/5 to-bg-offwhite">
+    
+    <!-- Subtle Eco Leaf Icon Graphic Background & Grid Layer -->
+    <div class="absolute inset-0 z-0 opacity-15 pointer-events-none bg-[linear-gradient(to_right,#0D6E6E_1px,transparent_1px),linear-gradient(to_bottom,#0D6E6E_1px,transparent_1px)] bg-[size:5rem_5rem]"></div>
+    
+    <!-- Right Ambient Leaf SVGs positioned elegantly -->
+    <div class="absolute -top-12 -right-12 w-80 h-80 text-primary/10 opacity-35 pointer-events-none select-none">
+      <svg viewBox="0 0 100 100" fill="currentColor" class="w-full h-full transform rotate-12">
+        <path d="M50,10 C60,35 90,40 90,60 C90,80 75,90 50,90 C25,90 10,80 10,60 C10,40 40,35 50,10 Z M50,10 L50,90" />
+      </svg>
+    </div>
+    
+    <div class="absolute bottom-10 -left-16 w-64 h-64 text-primary/10 opacity-30 pointer-events-none select-none">
+      <svg viewBox="0 0 100 100" fill="currentColor" class="w-full h-full transform -rotate-45">
+        <path d="M50,10 C60,35 90,40 90,60 C90,80 75,90 50,90 C25,90 10,80 10,60 C10,40 40,35 50,10 Z" />
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Hero Left Content -->
+        <div class="lg:col-span-7 flex flex-col text-center lg:text-left animate-slide-up">
+          
+          <!-- Verified Badge with Years of Experience -->
+          <div class="inline-flex items-center gap-2 bg-section-bg border border-primary/20 text-primary font-black px-4.5 py-2 rounded-full text-xs uppercase tracking-wider w-fit mx-auto lg:mx-0 mb-6 shadow-sm">
+            <span class="flex h-2.5 w-2.5 relative">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accent"></span>
+            </span>
+            <i data-lucide="shield-check" class="w-4 h-4 text-primary shrink-0"></i>
+            Verified 12+ Years of Clinical Excellence
+          </div>
+          
+          <!-- Doctor Name & Professional Title -->
+          <h1 class="font-bold text-slate-900 tracking-tight text-4xl sm:text-5xl lg:text-6xl leading-tight">
+            Dr. Ahmed Rahman
+          </h1>
+          <p class="text-sm font-bold tracking-widest text-[#14B8A6] font-mono bg-primary/10 rounded-xl px-4 py-1.5 w-fit uppercase mx-auto lg:mx-0 mt-2 mb-4 border border-primary/10">
+            MBBS, FCPS (Medicine)
+          </p>
+          <p class="font-extrabold text-2xl text-primary leading-tight">
+            Medicine & Diabetes Specialist
+          </p>
+          
+          <p class="mt-4 text-base sm:text-lg text-slate-650 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+            Dedicated to providing empathetic, advanced, and evidence-based clinical medicine care. Helping patients master lifestyle adaptations and holistic diabetes recoveries.
+          </p>
+
+          <!-- Two CTA buttons in Hero -->
+          <div class="mt-8 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mx-auto lg:mx-0 w-full sm:w-auto">
+            <a href="#appointment" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary-hover text-white font-extrabold px-8 py-4 rounded-2xl shadow-xl shadow-primary/15 transition-all text-base transform hover:-translate-y-0.5 active:translate-y-0">
+              <i data-lucide="calendar" class="w-5 h-5 text-accent animate-pulse"></i>
+              Book Appointment
+            </a>
+            <a href="https://api.whatsapp.com/send?phone=8801712345678&text=আসসালামু%20আলাইকুম।%20আমি%20ডক্টর%20আহমেদ%20রহমান%20এর%20অ্যাপয়েন্টমেন্ট%20বুকিং%2520করতে%2520চাই।" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold px-8 py-4 rounded-2xl shadow-xl shadow-emerald-500/10 transition-all text-base transform hover:-translate-y-0.5 active:translate-y-0">
+              <svg class="w-5 h-5 fill-current text-white shrink-0" viewBox="0 0 24 24">
+                <path d="M20.52 3.449A11.898 11.898 0 0 0 12 0C5.45 0 .1 5.35.1 11.9A11.84 11.84 0 0 0 1.9 17.65L0 24l6.5-1.7a11.84 11.84 0 0 0 5.46 1.35c6.55 0 11.9-5.35 11.9-11.9a11.9 11.9 0 0 0-3.34-8.301zM12 21.8c-2 0-3.96-.53-5.69-1.54l-.4-.24-4.22 1.1 1.13-4.11-.27-.42a9.79 9.79 0 0 1-1.5-5.13C2.05 6.13 6.52 1.66 12 1.66c2.66 0 5.16 1.04 7.04 2.92a9.89 9.89 0 0 1 2.92 7.03c-.01 5.48-4.48 9.95-9.96 9.95zm5.46-7.46c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.77.98-.95 1.18-.18.2-.35.23-.65.08-1.02-.51-1.69-.94-2.36-2.08-.18-.31-.18-.58-.03-.73.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.64-.93-2.24-.25-.59-.5-.51-.68-.52-.17-.01-.38-.01-.58-.01s-.53.08-.81.38c-.28.3-1.06 1.04-1.06 2.53s1.08 2.93 1.23 3.13c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.73.23 1.39.2 1.91.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.43-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+              WhatsApp Now
+            </a>
+          </div>
+
+          <!-- Trust Badges Row (Rounded 12px / 2xl styling) -->
+          <div class="mt-10 pt-6 border-t border-slate-200/60 flex flex-col sm:flex-row flex-wrap justify-center lg:justify-start items-center gap-4">
+            <span class="flex items-center gap-2 text-xs font-black uppercase tracking-wider text-slate-500 mb-2 sm:mb-0">
+              <i data-lucide="shield-alert" class="w-4 h-4 text-accent"></i> Healthcare Trust
+            </span>
+            <div class="flex flex-wrap gap-2.5 justify-center lg:justify-start">
+              <div class="flex items-center gap-2 bg-white border border-slate-100 px-3.5 py-1.5 rounded-2xl shadow-sm text-xs font-semibold text-slate-700">
+                <i data-lucide="check-circle" class="w-4 h-4 text-primary shrink-0 animate-pulse"></i> Board Certified
+              </div>
+              <div class="flex items-center gap-2 bg-white border border-slate-100 px-3.5 py-1.5 rounded-2xl shadow-sm text-xs font-semibold text-slate-700">
+                <i data-lucide="award" class="w-4 h-4 text-primary shrink-0 animate-pulse"></i> Top Hospital Unit
+              </div>
+              <div class="flex items-center gap-2 bg-white border border-slate-100 px-3.5 py-1.5 rounded-2xl shadow-sm text-xs font-semibold text-slate-700">
+                <i data-lucide="phone-forwarded" class="w-4 h-4 text-primary shrink-0 animate-pulse"></i> 24/7 Service Slot
+              </div>
+              <div class="flex items-center gap-2 bg-white border border-slate-100 px-3.5 py-1.5 rounded-2xl shadow-sm text-xs font-semibold text-slate-700">
+                <i data-lucide="heart" class="w-4 h-4 text-primary shrink-0 animate-pulse"></i> Caring Ethics
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Hero Right Content: Doctor Portrait Image Placeholder -->
+        <div class="lg:col-span-5 relative flex items-center justify-center animate-fade-in delay-200">
+          <div class="relative w-80 h-80 sm:w-96 sm:h-96">
+            
+            <!-- Ambient Backdrop Shapes -->
+            <div class="absolute -inset-4 rounded-2xl bg-gradient-to-tr from-primary/10 to-accent/15 rotate-3 pointer-events-none scale-105"></div>
+            <div class="absolute -inset-4 rounded-2xl border border-primary/10 -rotate-3 pointer-events-none scale-105"></div>
+            
+            <!-- Floating Indicator Badge: 24/7 Support -->
+            <div class="absolute -top-4 -right-4 bg-white/95 backdrop-blur-md border border-primary/15 shadow-xl rounded-2xl p-3 flex items-center gap-3 animate-float max-w-[155px] z-20">
+              <span class="p-2 bg-primary text-white rounded-2xl shadow-md">
+                <i data-lucide="activity-square" class="w-5 h-5 text-accent"></i>
+              </span>
+              <div>
+                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none">Status</p>
+                <p class="text-xs font-bold text-primary mt-0.5 whitespace-nowrap">24/7 Support</p>
+              </div>
+            </div>
+
+            <!-- Floating Indicator Badge: Caring Approach -->
+            <div class="absolute -bottom-4 -left-6 bg-white/95 backdrop-blur-md border border-primary/15 shadow-xl rounded-2xl p-3 flex items-center gap-3 animate-float-delayed max-w-[160px] z-20">
+              <span class="p-2 bg-accent text-white rounded-2xl shadow-md">
+                <i data-lucide="heart" class="w-5 h-5 text-white"></i>
+              </span>
+              <div>
+                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest leading-none">Approach</p>
+                <p class="text-xs font-bold text-primary mt-0.5 whitespace-nowrap">Empathetic Care</p>
+              </div>
+            </div>
+
+            <!-- Real Portrait Canvas (rounded 16px) -->
+            <div class="w-full h-full rounded-2xl overflow-hidden bg-gradient-to-tr from-primary via-primary-hover to-accent p-1 doctor-portrait-canvas shadow-2xl relative">
+              <img
+                src="/src/assets/images/doctor_portrait_1779595800731.png"
+                alt="Portrait of Dr. Ahmed Rahman"
+                class="w-full h-full object-cover rounded-2xl transition-transform duration-500 hover:scale-105"
+                referrerPolicy="no-referrer"
+              />
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 3. ABOUT SECTION -->
+  <!-- ========================================== -->
+  <section id="about" class="py-20 md:py-28 bg-section-bg section-obs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-black text-xs uppercase tracking-widest bg-white border border-primary/25 px-4.5 py-1.5 rounded-full shadow-xs">
+          About Dr. Ahmed Rahman
+        </span>
+        <h2 class="font-bold text-slate-900 text-3xl sm:text-4xl mt-3 tracking-tight">
+          Meet Your Dedicated Clinical Specialist
+        </h2>
+        <div class="w-12 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        
+        <!-- Bio and Affiliation Grid Column -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-100 relative">
+            <h3 class="font-bold text-xl text-primary mb-4 flex items-center gap-2">
+              <i data-lucide="book-open" class="w-5.5 h-5.5 text-[#14B8A6]"></i> Clinical Biography
+            </h3>
+            <p class="text-slate-700 leading-relaxed font-normal text-sm mb-4">
+              Dr. Ahmed Rahman is a highly distinguished Medicine and Diabetes Specialist with over 12 years of hands-on diagnostic mastery. He has dedicated his professional career to designing scientific, individualized recovery programs that help chronic disease sufferers stabilize their health.
+            </p>
+            <p class="text-slate-700 leading-relaxed font-normal text-sm">
+              He combines cutting-edge clinical therapeutics with evidence-based behavioral adaptations. By spending active listening time with each patient, Dr. Rahman uncovers specific physiological symptoms to target underlying conditions, rather than simply suppressing temporary indicators.
+            </p>
+          </div>
+
+          <!-- Association Card -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-100 shadow-md">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-primary flex items-center gap-2 mb-3">
+              <i data-lucide="building" class="w-4 h-4 text-accent"></i> Academic Affiliations & Status
+            </h4>
+            <div class="flex items-start gap-4">
+              <div class="p-3 bg-section-bg text-primary rounded-2xl shrink-0">
+                <i data-lucide="award" class="w-7 h-7 text-primary"></i>
+              </div>
+              <div>
+                <h5 class="font-bold text-slate-900 text-sm">Senior Consultant Physician</h5>
+                <p class="text-xs text-slate-600 font-light mt-1.5 leading-relaxed">
+                  Proud active affiliate and board member of the Bangladesh Medical Association (BMA). Consults over critical hormone recovery blocks across state diabetic platforms.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Academic & Technical Grid Column -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-100">
+            <h3 class="font-bold text-lg text-primary mb-6 flex items-center gap-2 pb-3 border-b border-slate-100">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-accent"></i> Degrees & Education
+            </h3>
+            <ul class="space-y-4">
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 bg-section-bg p-1.5 rounded-lg">
+                  <i data-lucide="check" class="w-4 h-4 text-primary stroke-[3]"></i>
+                </span>
+                <div>
+                  <p class="font-bold text-slate-950 text-sm">MBBS</p>
+                  <p class="text-xs text-slate-500 font-normal mt-0.5">Rajshahi Medical College, Bangladesh (Top Merit)</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 bg-section-bg p-1.5 rounded-lg">
+                  <i data-lucide="check" class="w-4 h-4 text-primary stroke-[3]"></i>
+                </span>
+                <div>
+                  <p class="font-bold text-slate-950 text-sm">FCPS (Medicine)</p>
+                  <p class="text-xs text-slate-500 font-normal mt-0.5">Bangladesh College of Physicians & Surgeons (BCPS)</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-0.5 bg-section-bg p-1.5 rounded-lg">
+                  <i data-lucide="check" class="w-4 h-4 text-primary stroke-[3]"></i>
+                </span>
+                <div>
+                  <p class="font-bold text-slate-950 text-sm">Specialized Diabetes Diploma</p>
+                  <p class="text-xs text-slate-500 font-normal mt-0.5">Advanced Post-Doctorate specialization in glucose metabolism</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Expertise Tags in Teal -->
+          <div class="bg-white rounded-2xl p-6 md:p-8 shadow-md border border-slate-100">
+            <h3 class="font-bold text-lg text-primary mb-4 flex items-center gap-2 pb-3 border-b border-slate-100">
+              <i data-lucide="ribbon" class="w-5 h-5 text-accent"></i> Clinical Expertise Areas
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="bg-primary/10 border border-primary/20 text-primary text-xs font-bold px-3 py-1.5 rounded-full">Diabetes Management</span>
+              <span class="bg-primary/10 border border-primary/20 text-primary text-xs font-bold px-3 py-1.5 rounded-full">Metabolic Recovery</span>
+              <span class="bg-primary/10 border border-primary/20 text-primary text-xs font-bold px-3 py-1.5 rounded-full">Chronic Hypertension</span>
+              <span class="bg-primary/10 border border-primary/20 text-primary text-xs font-bold px-3 py-1.5 rounded-full">Dietary Engineering</span>
+              <span class="bg-primary/10 border border-primary/20 text-primary text-xs font-bold px-3 py-1.5 rounded-full">Thyroid Care</span>
+              <span class="bg-primary/10 border border-primary/20 text-primary text-xs font-bold px-3 py-1.5 rounded-full">Preventive Medicine</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 4. CHAMBERS SECTION -->
+  <!-- ========================================== -->
+  <section id="chambers" class="py-20 md:py-28 bg-bg-offwhite section-obs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-black text-xs uppercase tracking-widest bg-white border border-primary/20 px-4.5 py-1.5 rounded-full shadow-xs">
+          Visit Locations
+        </span>
+        <h2 class="font-bold text-slate-900 text-3xl sm:text-4xl mt-3 tracking-tight">
+          Clinical Chambers & Timing Schedules
+        </h2>
+        <p class="text-slate-500 font-light mt-2 text-sm">Access top-tier consultation facilities near you</p>
+        <div class="w-12 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Multiple Chambers Grid: Two side-by-side -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        
+        <!-- Chamber 1 Card with Teal Accents and 16px Corners -->
+        <article class="bg-white rounded-2xl p-6 sm:p-8 border-t-4 border-primary shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-section-bg rounded-bl-full pointer-events-none transition-colors group-hover:bg-[#d0ebd6]"></div>
+          
+          <div class="relative z-10 flex flex-col h-full justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 bg-primary text-white text-xs font-bold px-3 px-3.5 py-1 rounded-full mb-6 relative">
+                <i data-lucide="hospital" class="w-3.5 h-3.5 text-accent"></i> Primary Chamber
+              </span>
+              
+              <h3 class="font-bold text-slate-900 text-xl md:text-2xl mb-3">
+                Popular Diagnostic Center
+              </h3>
+              
+              <p class="text-slate-600 font-light text-sm mb-6 flex items-start gap-2">
+                <i data-lucide="map-pin" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+                Laxmipur Court Road, Laxmipur, Rajshahi, Bangladesh
+              </p>
+
+              <!-- Day & Timing Slots inside styled box -->
+              <div class="p-4 bg-section-bg/50 border border-primary/10 rounded-2xl space-y-3 mb-6">
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="text-slate-600 font-bold flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4 text-primary"></i> Days Available:
+                  </span>
+                  <span class="font-black text-primary">Saturday – Wednesday</span>
+                </div>
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="text-slate-600 font-bold flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-primary"></i> Consulting Hours:
+                  </span>
+                  <span class="font-black text-primary">4:00 PM – 9:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA Buttons for Chamber 1 -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-5 border-t border-slate-100 items-stretch sm:items-center">
+              <a href="tel:01712345678" class="flex-1 inline-flex items-center justify-center gap-2 bg-section-bg hover:bg-primary/10 text-primary font-bold px-4 py-3 rounded-xl text-sm transition-all border border-primary/15">
+                <i data-lucide="phone" class="w-4 h-4 text-[#14B8A6]"></i>
+                Call Assistant
+              </a>
+              <a href="https://maps.google.com/?q=Popular+Diagnostic+Center+Laxmipur+Rajshahi" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold px-4 py-3 rounded-xl text-sm shadow-md transition-all">
+                <i data-lucide="navigation" class="w-4 h-4 text-accent animate-pulse"></i>
+                Navigate Maps
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chamber 2 Card with Teal Accents and 16px Corners -->
+        <article class="bg-white rounded-2xl p-6 sm:p-8 border-t-4 border-primary shadow-lg hover:shadow-xl transition-all duration-300 relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-20 h-20 bg-section-bg rounded-bl-full pointer-events-none transition-colors group-hover:bg-[#d0ebd6]"></div>
+          
+          <div class="relative z-10 flex flex-col h-full justify-between">
+            <div>
+              <span class="inline-flex items-center gap-1.5 bg-accent text-white text-xs font-bold px-3 px-3.5 py-1 rounded-full mb-6 relative">
+                <i data-lucide="hospital" class="w-3.5 h-3.5 text-white"></i> Secondary Chamber
+              </span>
+              
+              <h3 class="font-bold text-slate-900 text-xl md:text-2xl mb-3">
+                Labaid Diagnostic Center
+              </h3>
+              
+              <p class="text-slate-600 font-light text-sm mb-6 flex items-start gap-2">
+                <i data-lucide="map-pin" class="w-5 h-5 text-[#14B8A6] shrink-0 mt-0.5"></i>
+                Serampore Road, Rajshahi, Bangladesh
+              </p>
+
+              <!-- Day & Timing Slots inside styled box -->
+              <div class="p-4 bg-section-bg/50 border border-primary/10 rounded-2xl space-y-3 mb-6">
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="text-slate-600 font-bold flex items-center gap-2">
+                    <i data-lucide="calendar" class="w-4 h-4 text-primary"></i> Days Available:
+                  </span>
+                  <span class="font-black text-primary">Saturday – Thursday</span>
+                </div>
+                <div class="flex items-center justify-between text-xs sm:text-sm">
+                  <span class="text-slate-600 font-bold flex items-center gap-2">
+                    <i data-lucide="clock" class="w-4 h-4 text-primary"></i> Consulting Hours:
+                  </span>
+                  <span class="font-black text-primary">3:00 PM – 8:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA Buttons for Chamber 2 -->
+            <div class="flex flex-col sm:flex-row gap-3 pt-5 border-t border-slate-100 items-stretch sm:items-center">
+              <a href="tel:01712345678" class="flex-1 inline-flex items-center justify-center gap-2 bg-section-bg hover:bg-primary/10 text-primary font-bold px-4 py-3 rounded-xl text-sm transition-all border border-primary/15">
+                <i data-lucide="phone" class="w-4 h-4 text-[#14B8A6]"></i>
+                Call Assistant
+              </a>
+              <a href="https://maps.google.com/?q=Labaid+Diagnostics+Rajshahi" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 bg-primary hover:bg-primary-hover text-white font-bold px-4 py-3 rounded-xl text-sm shadow-md transition-all">
+                <i data-lucide="navigation" class="w-4 h-4 text-accent animate-pulse"></i>
+                Navigate Maps
+              </a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 5. POLICY SECTION -->
+  <!-- ========================================== -->
+  <section id="policy" class="py-20 md:py-28 bg-primary text-white section-obs relative overflow-hidden">
+    
+    <!-- Abstract Design Elements background -->
+    <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-bl-[128px] pointer-events-none"></div>
+    <div class="absolute -bottom-32 -left-32 w-80 h-80 bg-[#14B8A6]/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="inline-flex items-center gap-2 text-xs font-black uppercase tracking-widest bg-[#14B8A6] text-white px-4 py-1.5 rounded-full shadow-md">
+          <i data-lucide="shield-alert" class="w-4 h-4"></i> Booking & Security Rules
+        </span>
+        <h2 class="font-bold text-white text-3xl sm:text-4xl mt-3 tracking-tight">
+          Trust Standard & Clinical Booking Policy
+        </h2>
+        <div class="w-12 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <div class="max-w-5xl mx-auto">
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl border border-white/15 p-8 md:p-12 shadow-2xl relative overflow-hidden">
+          
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            
+            <div class="lg:col-span-7">
+              <span class="inline-flex items-center gap-1.5 bg-[#14B8A6]/20 border border-[#14B8A6]/40 text-[#14B8A6] text-xs font-extrabold px-3.5 py-1.5 rounded-full mb-6">
+                <i data-lucide="shield-check" class="w-4 h-4"></i> Safe Practice Pledge
+              </span>
+              <h3 class="text-white font-extrabold text-2xl md:text-3xl mb-4 leading-normal">
+                100% Free Booking No Online Advance Fee Required!
+              </h3>
+              <p class="text-white/90 leading-relaxed font-normal text-md mb-6 bg-white/5 p-4 rounded-2xl border-l-[6px] border-[#14B8A6]">
+                বিকাশ, রকেট বা নগদের মাধ্যমে কোনো রূপ অগ্রিম পেমেন্ট বা সিকিউরিটি টোকেন চার্জ আমাদের পক্ষ থেকে চাওয়া হয় না। এ জাতীয় প্রতারণা থেকে সম্পূর্ণ সতর্ক থাকুন। সিরিয়াল বুকিং সম্পূর্ণ ফ্রি!
+              </p>
+              <p class="text-[#E6F4EA]/80 leading-relaxed font-light text-sm">
+                Each consultation run matches standard medical ethical boards. Serials requested via phone helper remain booked and slot numbers are generated with zero charge. All fees are taken directly at the clinical cash counter upon check-in.
+              </p>
+            </div>
+            
+            <div class="lg:col-span-5 bg-white text-text-dark p-6 md:p-8 rounded-2xl shadow-2xl">
+              <h4 class="font-bold text-primary text-base mb-4 flex items-center gap-2 border-b border-slate-100 pb-3">
+                <i data-lucide="info" class="w-5 h-5 text-accent"></i> রোগী পরিদর্শনের সাধারণ নিয়মাবলী
+              </h4>
+              <ol class="space-y-4 text-xs sm:text-sm text-slate-800 font-semibold leading-relaxed">
+                <li class="flex gap-2.5">
+                  <span class="bg-section-bg text-primary rounded-full w-6 h-6 flex items-center justify-center shrink-0 text-xs font-extrabold">১</span>
+                  <span>সহকারী বা হোয়াটসঅ্যাপের মাধ্যমে নির্ধারিত চেম্বার ও কাঙ্ক্ষিত সিরিয়াল স্লট অগ্রিম বুঝে নিন।</span>
+                </li>
+                <li class="flex gap-2.5">
+                  <span class="bg-section-bg text-primary rounded-full w-6 h-6 flex items-center justify-center shrink-0 text-xs font-extrabold">২</span>
+                  <span>রোগীর পূর্ববর্তী সমস্ত প্রেসক্রিপশন, রিপোর্ট এবং চলমান ওষুধের স্লিপ বা খোসা চেম্বারে সাথে আনুন।</span>
+                </li>
+                <li class="flex gap-2.5">
+                  <span class="bg-section-bg text-primary rounded-full w-6 h-6 flex items-center justify-center shrink-0 text-xs font-extrabold">৩</span>
+                  <span>চেম্বার চালুর ন্যূনতম ৩০ মিনিট পূর্বে রিপোর্ট টেবিলে সমস্ত কাগজপত্র রেজিস্ট্রি করুন।</span>
+                </li>
+              </ol>
+              
+              <!-- Patient trust guarantee badge inside policy -->
+              <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] text-slate-400 font-bold">
+                <span class="flex items-center gap-1"><i data-lucide="heart-pulse" class="w-4 h-4 text-[#14B8A6]"></i> TRUST PLEDGE</span>
+                <span class="text-primary tracking-wider font-extrabold">Scam-Free Clinical System</span>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 6. APPOINTMENT SECTION -->
+  <!-- ========================================== -->
+  <section id="appointment" class="py-20 md:py-28 bg-section-bg section-obs relative overflow-hidden">
+    <div class="absolute -top-32 -left-32 w-80 h-80 bg-primary/5 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -right-32 w-80 h-80 bg-accent/10 rounded-full blur-3xl"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+      
+      <!-- Upper Emblem Icon inside a circular bubble -->
+      <div class="bg-primary text-white rounded-full w-16 h-16 flex items-center justify-center mx-auto shadow-xl mb-6">
+        <i data-lucide="phone-forwarded" class="w-8 h-8 text-white"></i>
+      </div>
+
+      <h2 class="font-bold text-slate-900 tracking-tight text-3xl sm:text-4xl">
+        Book Consultations Instantly
+      </h2>
+      <p class="mt-4 text-base sm:text-lg text-slate-705 max-w-xl mx-auto font-light leading-relaxed">
+        Secure your booking slot by placing a direct call to our chamber assistant, or messaging our verified clinical WhatsApp. 
+      </p>
+
+      <!-- Central Highlight Phone Info Card with 16px Corners -->
+      <div class="mt-8 p-6 sm:p-10 bg-white rounded-2xl border border-slate-100 shadow-xl max-w-2xl mx-auto">
+        <span class="text-xs uppercase font-extrabold tracking-widest text-[#14B8A6] bg-primary/5 px-3 py-1 rounded-full">Dedicated Chamber Assistant</span>
+        <div class="mt-4">
+          <a href="tel:01712345678" class="text-2xl sm:text-3xl lg:text-4xl font-black text-primary hover:text-primary-hover transition-colors tracking-tight font-mono inline-block">
+            01712-345678
+          </a>
+        </div>
+        <p class="text-xs text-slate-500 mt-2 font-medium">Assistant Desk Active timing: 9:00 AM - 9:00 PM (Daily)</p>
+
+        <!-- CTA Operations Buttons inside card -->
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 items-center justify-center">
+          <a href="tel:01712345678" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-primary hover:bg-primary-hover text-white font-extrabold px-8 py-4 rounded-xl shadow-lg transition-all text-base transform hover:scale-[1.02] active:scale-95">
+            <i data-lucide="phone-call" class="w-5 h-5 text-accent animate-bounce"></i>
+            Call Assistant Now
+          </a>
+          <a href="https://api.whatsapp.com/send?phone=8801712345678&text=আসসালামু%20আলাইকুম।%20আমি%20ডক্টর%20আহমেদ%20রহমান%20এর%20অ্যাপয়েন্টমেন্ট%20বুকিং%20করতে%20চাই।%20রোগীর%20নাম:%2520__________,%2520চেম্বার:%2520__________।" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20ba5a] text-white font-extrabold px-8 py-4 rounded-xl shadow-lg shadow-emerald-500/10 transition-all text-base transform hover:scale-[1.02] active:scale-95">
+            <svg class="w-5 h-5 fill-current text-white" viewBox="0 0 24 24">
+              <path d="M20.52 3.449A11.898 11.898 0 0 0 12 0C5.45 0 .1 5.35.1 11.9A11.84 11.84 0 0 0 1.9 17.65L0 24l6.5-1.7a11.84 11.84 0 0 0 5.46 1.35c6.55 0 11.9-5.35 11.9-11.9a11.9 11.9 0 0 0-3.34-8.301zM12 21.8c-2 0-3.96-.53-5.69-1.54l-.4-.24-4.22 1.1 1.13-4.11-.27-.42a9.79 9.79 0 0 1-1.5-5.13C2.05 6.13 6.52 1.66 12 1.66c2.66 0 5.16 1.04 7.04 2.92a9.89 9.89 0 0 1 2.92 7.03c-.01 5.48-4.48 9.95-9.96 9.95zm5.46-7.46c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.77.98-.95 1.18-.18.2-.35.23-.65.08-1.02-.51-1.69-.94-2.36-2.08-.18-.31-.18-.58-.03-.73.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.64-.93-2.24-.25-.59-.5-.51-.68-.52-.17-.01-.38-.01-.58-.01s-.53.08-.81.38c-.28.3-1.06 1.04-1.06 2.53s1.08 2.93 1.23 3.13c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.73.23 1.39.2 1.91.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.43-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            WhatsApp Appointment
+          </a>
+        </div>
+      </div>
+
+      <!-- 3-Step Booking Instructions List with 16px Corners -->
+      <div class="mt-8 max-w-xl mx-auto text-left bg-white p-6 sm:p-8 rounded-2xl border border-primary/10 shadow-lg">
+        <h4 class="font-bold text-xs text-primary uppercase tracking-wider mb-5 flex items-center gap-2 border-b border-slate-50 pb-3 leading-none">
+          <i data-lucide="clipboard-list" class="w-5 h-5 text-accent"></i> 3-Step Easy Booking Process
+        </h4>
+        <ol class="space-y-4 text-slate-700 text-sm font-medium leading-relaxed">
+          <li class="flex gap-2.5">
+            <span class="text-primary font-black shrink-0">1.</span>
+            <span>সহকারী অথবা হোয়াটসঅ্যাপে রোগীর নাম, বয়স এবং কাঙ্ক্ষিত চেম্বারের ঠিকানা মেসেজ করুন।</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="text-primary font-black shrink-0">2.</span>
+            <span>সহকারী আপনার দেওয়া তথ্য যাচাই করে চেম্বারের ফাঁকা স্লট অনুযায়ী একটি সিরিয়াল টোকেন প্রদান করবেন।</span>
+          </li>
+          <li class="flex gap-2.5">
+            <span class="text-primary font-black shrink-0">3.</span>
+            <span>নির্ধারিত সময়সূচীর ৩০ মিনিট পূর্বে সরাসরি চেম্বার কাউন্টারে এসে সিরিয়াল নম্বরটি চেক-ইন সম্পন্ন করুন।</span>
+          </li>
+        </ol>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 7. WHY CHOOSE SECTION -->
+  <!-- ========================================== -->
+  <section class="py-20 md:py-28 bg-bg-offwhite section-obs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-black text-xs uppercase tracking-widest bg-white border border-primary/20 px-4.5 py-1.5 rounded-full shadow-xs">
+          Our Care Values
+        </span>
+        <h2 class="font-bold text-slate-900 text-3xl sm:text-4xl mt-3 tracking-tight">
+          Why Choose Dr. Ahmed Rahman?
+        </h2>
+        <p class="text-slate-500 font-light mt-2 text-sm">Differentiating clinical outcomes through trusted standards and patient ethics</p>
+        <div class="w-12 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- 6 Feature Cards Grid (Teal accent icons with soft green card bg) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Feature 1 -->
+        <div class="p-6 md:p-8 bg-section-bg border border-primary/10 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 group hover:-translate-y-1">
+          <span class="p-3 bg-white text-primary rounded-2xl inline-flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <i data-lucide="award" class="w-7 h-7 text-[#14B8A6]"></i>
+          </span>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">Certified Expertise</h3>
+          <p class="text-sm text-slate-600 leading-relaxed font-light">
+            MBBS & FCPS (Medicine) board-certified with extensive hospital diagnostic training and hormone care knowledge.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="p-6 md:p-8 bg-section-bg border border-primary/10 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 group hover:-translate-y-1">
+          <span class="p-3 bg-white text-primary rounded-2xl inline-flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <i data-lucide="check-square" class="w-7 h-7 text-[#14B8A6]"></i>
+          </span>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">Empathetic Consultations</h3>
+          <p class="text-sm text-slate-600 leading-relaxed font-light">
+            Deep structured assessment blocks where every patient is heard, giving plenty of time to capture complete histories.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="p-6 md:p-8 bg-section-bg border border-primary/10 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 group hover:-translate-y-1">
+          <span class="p-3 bg-white text-primary rounded-2xl inline-flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <i data-lucide="shield-check" class="w-7 h-7 text-[#14B8A6]"></i>
+          </span>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">No Scam Serials</h3>
+          <p class="text-sm text-slate-600 leading-relaxed font-light">
+            Serials generated with completely free processing. Absolutely zero security fees or advance mobile banking charges.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="p-6 md:p-8 bg-section-bg border border-primary/10 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 group hover:-translate-y-1">
+          <span class="p-3 bg-white text-primary rounded-2xl inline-flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <i data-lucide="clock" class="w-7 h-7 text-[#14B8A6]"></i>
+          </span>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">Evidence-Based Treatment</h3>
+          <p class="text-sm text-slate-600 leading-relaxed font-light">
+            Clinical plans designed alongside official WHO standards, using modern, scientifically established medical regimes.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="p-6 md:p-8 bg-section-bg border border-primary/10 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 group hover:-translate-y-1">
+          <span class="p-3 bg-white text-primary rounded-2xl inline-flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <i data-lucide="heart" class="w-7 h-7 text-[#14B8A6]"></i>
+          </span>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">Complete Diabetes Care</h3>
+          <p class="text-sm text-slate-600 leading-relaxed font-light">
+            Continuous glucose target analysis, advanced insulin titration guidance, and sustainable customized diet layouts.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="p-6 md:p-8 bg-section-bg border border-primary/10 rounded-2xl shadow-sm hover:shadow-lg transition-all duration-300 group hover:-translate-y-1">
+          <span class="p-3 bg-white text-primary rounded-2xl inline-flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+            <i data-lucide="message-square" class="w-7 h-7 text-[#14B8A6]"></i>
+          </span>
+          <h3 class="font-bold text-slate-900 text-lg mb-2">Direct Patient Support</h3>
+          <p class="text-sm text-slate-600 leading-relaxed font-light">
+            Responsive support desks reachable through direct helper lines or WhatsApp channels during operational hours.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 8. FAQ SECTION -->
+  <!-- ========================================== -->
+  <section id="faq" class="py-20 md:py-28 bg-section-bg section-obs">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-black text-xs uppercase tracking-widest bg-white border border-primary/25 px-4.5 py-1.5 rounded-full shadow-xs">
+          Patient Queries
+        </span>
+        <h2 class="font-bold text-slate-900 text-3xl sm:text-4xl mt-3 tracking-tight">
+          Frequently Answered Inquiries
+        </h2>
+        <div class="w-12 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Interactive Accordion List -->
+      <div class="space-y-4 max-w-3xl mx-auto">
+        
+        <!-- Accordion Item 1 -->
+        <article class="faq-item bg-white border border-slate-100 overflow-hidden">
+          <button type="button" class="faq-button w-full px-6 py-5 flex items-center justify-between text-left font-bold text-slate-900 hover:text-primary transition-colors text-sm sm:text-base focus:outline-none">
+            <span>চেম্বারে সিরিয়াল পাওয়ার জন্য অগ্রিম কোনো টাকা দিতে হবে কি?</span>
+            <span class="faq-icon flex items-center justify-center w-8 h-8 rounded-full bg-slate-50 text-slate-400 transition-all shrink-0 ml-4">
+              <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300"></i>
+            </span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden">
+            <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-50 pt-3">
+              <p class="font-semibold text-primary">না, সিরিয়াল বুকিং সম্পূর্ণ বিনামূল্যে প্রদান করা হয়!</p>
+              <p class="mt-2 font-light">জরুরি বুকিং বা স্পেশাল সিরিয়াল টোকেনের নাম করে বা কোনো রোগীর কাছ থেকে বিকাশ, রকেট বা নগদে অগ্রিম টাকা নেওয়া আমাদের পলিসির সম্পূর্ণ পরিপন্থী। ডক্টরের ফি শুধুমাত্র চেম্বার কাউন্টারে রোগী পরিদর্শনের পর প্রদান করা হয়।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Accordion Item 2 -->
+        <article class="faq-item bg-white border border-slate-100 overflow-hidden">
+          <button type="button" class="faq-button w-full px-6 py-5 flex items-center justify-between text-left font-bold text-slate-900 hover:text-primary transition-colors text-sm sm:text-base focus:outline-none">
+            <span>ডক্টরের অ্যাপয়েন্টমেন্ট বুকিং করার সঠিক সময় কোনটি?</span>
+            <span class="faq-icon flex items-center justify-center w-8 h-8 rounded-full bg-slate-50 text-slate-400 transition-all shrink-0 ml-4">
+              <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300"></i>
+            </span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden">
+            <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-50 pt-3">
+              <p class="font-normal font-light">সিরিয়াল কনফার্ম করার জন্য প্রতিদিন সকাল ৯:০০ টা থেকে রাত ৯:০০ টার মধ্যে ডক্টরের সহকারীর নম্বরে (<a href="tel:01712345678" class="text-primary font-bold font-mono">01712-345678</a>) সরাসরি কল করুন অথবা হোয়াটসঅ্যাপে রোগীর বিস্তারিত পাঠিয়ে দিন।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Accordion Item 3 -->
+        <article class="faq-item bg-white border border-slate-100 overflow-hidden">
+          <button type="button" class="faq-button w-full px-6 py-5 flex items-center justify-between text-left font-bold text-slate-900 hover:text-primary transition-colors text-sm sm:text-base focus:outline-none">
+            <span>প্রথম পরিদর্শনের দিন রোগীর সাথে কি কি রিপোর্ট বা কাগজপত্র আনা প্রয়োজন?</span>
+            <span class="faq-icon flex items-center justify-center w-8 h-8 rounded-full bg-slate-50 text-slate-400 transition-all shrink-0 ml-4">
+              <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300"></i>
+            </span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden">
+            <div class="px-6 pb-5 text-sm text-slate-605 leading-relaxed border-t border-slate-50 pt-3">
+              <p class="font-light">১. রোগীর পূর্ববর্তী সমস্ত রক্ত পরীক্ষার রিপোর্ট ও ইসিজি স্লাইড।<br>২. বিগত ২-৩ মাসের প্রেসক্রিপশন বা হাসপাতাল রিলিজ ফাইল সমূহ।<br>৩. বর্তমানে নিয়মিত সেবন করা সমস্ত ওষুধের ফাইল বা ডায়াবেটিস ডায়েরি খাতাটি সাথে রাখুন।</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Accordion Item 4 -->
+        <article class="faq-item bg-white border border-slate-100 overflow-hidden">
+          <button type="button" class="faq-button w-full px-6 py-5 flex items-center justify-between text-left font-bold text-slate-900 hover:text-primary transition-colors text-sm sm:text-base focus:outline-none">
+            <span>চেম্বারে কি রোগীদের জন্য জরুরী কোনো ডায়াবেটিক সেশন বা ইনসুলিন ডেক্স আছে?</span>
+            <span class="faq-icon flex items-center justify-center w-8 h-8 rounded-full bg-slate-50 text-slate-400 transition-all shrink-0 ml-4">
+              <i data-lucide="chevron-down" class="w-4 h-4 transition-transform duration-300"></i>
+            </span>
+          </button>
+          <div class="faq-content max-h-0 overflow-hidden">
+            <div class="px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-50 pt-3">
+              <p class="font-light">হ্যাঁ! আমাদের প্রতিটি চেম্বার কাউন্টারে অভিজ্ঞ অ্যাসিস্ট্যান্ট দ্বারা ইন্সুলিন ইনজেকশনের সঠিক নিয়মাবলী, ব্যবহারের মাত্রা এবং গ্লুকোমিটার ব্যবহার করে বাড়িতে নির্ভুল ডায়েট ও গ্লুকোজ পরিমাপের প্রাথমিক নির্দেশনা বিনামূল্যে হাতেকলমে শেখানো হয়ে থাকে।</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 9. TESTIMONIALS SECTION -->
+  <!-- ========================================== -->
+  <section class="py-20 md:py-28 bg-bg-offwhite section-obs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-black text-xs uppercase tracking-widest bg-white border border-primary/20 px-4.5 py-1.5 rounded-full shadow-xs">
+          Patient Stories
+        </span>
+        <h2 class="font-bold text-slate-900 text-3xl sm:text-4xl mt-3 tracking-tight">
+          What Patients Say About Our Recovery Plans
+        </h2>
+        <div class="w-12 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- 3 Patient Review cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Review 1 -->
+        <article class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-50 relative flex flex-col justify-between h-full">
+          <div>
+            <div class="flex items-center gap-1 text-accent mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed font-light mb-6">
+              "ডক্টর আহমেদ রহমানের আন্তরিক ব্যবহারে আমি মুগ্ধ। আমার দীর্ঘদিনের অনিয়ন্ত্রিত রক্তে শর্করা এখন সম্পূর্ণ নিয়ন্ত্রণে রয়েছে। ডায়েট চার্টটি অনেক কাজের ছিল।"
+            </p>
+          </div>
+          <div class="flex items-center gap-3.5 pt-4 border-t border-slate-105/50">
+            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 font-mono shadow-md shadow-primary/10">
+              SB
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm leading-none">Mrs. Salma Begum</h4>
+              <p class="text-[10px] text-slate-550 leading-normal mt-0.5 font-medium">Type-2 Diabetes Patient</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-50 relative flex flex-col justify-between h-full">
+          <div>
+            <div class="flex items-center gap-1 text-accent mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed font-light mb-6">
+              "He is exceptionally academic yet so humane in his clinical judgment. Best medicine consultant in Rajshahi. Understood my complex symptoms perfectly."
+            </p>
+          </div>
+          <div class="flex items-center gap-3.5 pt-4 border-t border-slate-105/50">
+            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 font-mono shadow-md shadow-primary/10">
+              KU
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm leading-none">Kamal Uddin Ahmed</h4>
+              <p class="text-[10px] text-slate-550 leading-normal mt-0.5 font-medium">Geriatric Medicine Consultation</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-50 relative flex flex-col justify-between h-full">
+          <div>
+            <div class="flex items-center gap-1 text-accent mb-4">
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+              <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed font-light mb-6">
+              "প্রেসার ও ডায়াবেটিসের সমস্যা নিয়ে অনেক চিকিৎসকের কাছে গিয়েছি। স্যার খুব মনোযোগ দিয়ে শুনে অপ্রয়োজনীয় ওষুধ বাদ দিয়ে দেন, এখন আম্মু সুস্হ আছেন।"
+            </p>
+          </div>
+          <div class="flex items-center gap-3.5 pt-4 border-t border-slate-105/50">
+            <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold text-xs shrink-0 font-mono shadow-md shadow-primary/10">
+              AT
+            </div>
+            <div>
+              <h4 class="font-bold text-slate-900 text-sm leading-none">Anika Tahsin</h4>
+              <p class="text-[10px] text-slate-550 leading-normal mt-0.5 font-medium">Hypertension Care Patient</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 10. MAP + FOOTER SECTION -->
+  <!-- ========================================== -->
+  <section class="py-20 md:py-28 bg-section-bg section-obs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-primary font-black text-xs uppercase tracking-widest bg-white border border-primary/20 px-4.5 py-1.5 rounded-full shadow-xs">
+          Interactive Locator Map
+        </span>
+        <h2 class="font-bold text-slate-900 text-3xl sm:text-4xl mt-3 tracking-tight">
+          Navigate to Our Specialist Chambers
+        </h2>
+        <div class="w-12 h-1 bg-accent mx-auto mt-4 rounded-full"></div>
+      </div>
+
+      <!-- Google Maps embed placeholder responsive iframe card with 16px Corners -->
+      <div class="bg-white rounded-2xl p-4 shadow-xl border border-slate-100 max-w-5xl mx-auto overflow-hidden">
+        <div class="relative w-full h-[350px] sm:h-[450px] rounded-2xl overflow-hidden bg-slate-50">
+          
+          <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3634.3323049187315!2d88.5815349!3d24.3696144!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39fc8d21df2ee8bb%3A0x6b107e0af6fa2c1a!2sPopular+Diagnostic+Center+Laxmipur%2C+Rajshahi!5e0!3m2!1sen!2sbd!4v1620000000000!5m2!1sen!2sbd" 
+            class="absolute inset-0 w-full h-full border-0" 
+            allowfullscreen="" 
+            loading="lazy" 
+            title="Popular Diagnostic Center Rajshahi Map Location"
+            referrerPolicy="no-referrer">
+          </iframe>
+
+          <!-- Desktop Float Address layout card with 16px Corners -->
+          <div class="hidden sm:block absolute bottom-6 left-6 max-w-xs bg-white/95 backdrop-blur-md border border-slate-100 p-5 rounded-2xl shadow-xl z-20">
+            <h4 class="font-bold text-primary text-sm flex items-center gap-1.5 leading-none">
+              <i data-lucide="hospital" class="w-4 h-4 text-accent"></i> Primary Specialist Wing
+            </h4>
+            <p class="text-xs text-slate-600 mt-2 font-normal leading-relaxed">
+              Court Road, Laxmipur Crossroads, Rajshahi 6000, Bangladesh (Opposite of DMC Academic branch/Central Road)
+            </p>
+            <div class="mt-4 flex items-center gap-3">
+              <a href="https://maps.google.com/?q=Popular+Diagnostic+Center+Laxmipur+Rajshahi" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[10px] font-bold text-white bg-primary hover:bg-primary-hover py-1.5 px-3 rounded-lg shadow-sm transition-colors">
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-accent animate-pulse"></i> Open Maps
+              </a>
+              <span class="text-[8px] text-slate-400 font-bold uppercase font-mono">ID: RAJ_POPULAR</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================================== -->
+  <!-- 11. FOOTER SECTION -->
+  <!-- ========================================== -->
+  <footer id="contact" class="bg-primary text-white relative overflow-hidden pt-16 pb-8 border-t border-white/10">
+    <div class="absolute -top-24 -left-20 w-48 h-48 rounded-full bg-white/5 blur-2xl"></div>
+    <div class="absolute top-2/3 -right-20 w-48 h-48 rounded-full bg-white/5 blur-2xl"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-white/90">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-16 pb-12 border-b border-white/10">
+        
+        <!-- Column 1: Branding -->
+        <div class="lg:col-span-5 flex flex-col gap-4">
+          <a href="#home" class="flex items-center gap-2.5 w-fit">
+            <span class="p-2 bg-white text-primary rounded-xl shadow-lg flex items-center justify-center">
+              <i data-lucide="stethoscope" class="w-5 h-5 text-[#14B8A6]"></i>
+            </span>
+            <span class="font-bold text-lg tracking-tight text-white">
+              Dr. Ahmed Rahman
+            </span>
+          </a>
+          <p class="text-xs text-white/80 leading-relaxed font-light mt-1">
+            Certified Medicine and Diabetes Specialist spending 12+ years building trusted healthcare routines. Offering evidence-based therapeutic workflows to foster lasting wellness.
+          </p>
+          
+          <!-- Social Icons with Lucide indicators -->
+          <div class="flex items-center gap-3 mt-4">
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-white/5 text-white hover:bg-[#14B8A6] hover:text-white hover:scale-110 active:scale-95 transition-all text-sm" aria-label="Facebook">
+              <i data-lucide="facebook" class="w-4 h-4"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-white/5 text-white hover:bg-[#14B8A6] hover:text-white hover:scale-110 active:scale-95 transition-all text-sm" aria-label="Instagram">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="https://api.whatsapp.com/send?phone=8801712345678&text=আসসালামু%20আলাইকুম।" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-white/5 text-white hover:bg-emerald-500 hover:text-white hover:scale-110 active:scale-95 transition-all text-sm" aria-label="WhatsApp">
+              <svg class="w-4 h-4 fill-current text-white" viewBox="0 0 24 24">
+                <path d="M20.52 3.449A11.898 11.898 0 0 0 12 0C5.45 0 .1 5.35.1 11.9A11.84 11.84 0 0 0 1.9 17.65L0 24l6.5-1.7a11.84 11.84 0 0 0 5.46 1.35c6.55 0 11.9-5.35 11.9-11.9a11.9 11.9 0 0 0-3.34-8.301zM12 21.8c-2 0-3.96-.53-5.69-1.54l-.4-.24-4.22 1.1 1.13-4.11-.27-.42a9.79 9.79 0 0 1-1.5-5.13C2.05 6.13 6.52 1.66 12 1.66c2.66 0 5.16 1.04 7.04 2.92a9.89 9.89 0 0 1 2.92 7.03c-.01 5.48-4.48 9.95-9.96 9.95zm5.46-7.46c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.77.98-.95 1.18-.18.2-.35.23-.65.08-1.02-.51-1.69-.94-2.36-2.08-.18-.31-.18-.58-.03-.73.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.64-.93-2.24-.25-.59-.5-.51-.68-.52-.17-.01-.38-.01-.58-.01s-.53.08-.81.38c-.28.3-1.06 1.04-1.06 2.53s1.08 2.93 1.23 3.13c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.73.23 1.39.2 1.91.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.43-.07-.12-.27-.2-.57-.35z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Column 2: Useful Links -->
+        <div class="lg:col-span-3">
+          <h3 class="font-bold text-accent text-sm uppercase tracking-wider mb-5 pb-2 border-b border-white/5">
+            Quick Navigation
+          </h3>
+          <ul class="space-y-3 text-xs">
+            <li><a href="#home" class="text-slate-200 hover:text-accent hover:underline transition-colors block py-0.5">Home Layout</a></li>
+            <li><a href="#about" class="text-slate-200 hover:text-accent hover:underline transition-colors block py-0.5">About Doctor</a></li>
+            <li><a href="#chambers" class="text-slate-200 hover:text-accent hover:underline transition-colors block py-0.5">Chambers & Hours</a></li>
+            <li><a href="#policy" class="text-slate-200 hover:text-accent hover:underline transition-colors block py-0.5">Booking Policy</a></li>
+            <li><a href="#appointment" class="text-slate-200 hover:text-accent hover:underline transition-colors block py-0.5">Get Serial Instantly</a></li>
+            <li><a href="#faq" class="text-slate-200 hover:text-accent hover:underline transition-colors block py-0.5">Clinical FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Contact & Emergency -->
+        <div class="lg:col-span-4 space-y-4">
+          <h3 class="font-bold text-accent text-sm uppercase tracking-wider mb-5 pb-2 border-b border-white/5">
+            Contact & Support
+          </h3>
+          
+          <div class="space-y-4 text-xs font-medium">
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="phone-outgoing" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-slate-300 text-[10px] uppercase font-bold tracking-wider">Assistant Serial Line</p>
+                <a href="tel:01712345678" class="text-white hover:text-accent font-mono text-sm leading-relaxed font-bold">01712-345678</a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="mail" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-slate-300 text-[10px] uppercase font-bold tracking-wider">Electronic Support Mail</p>
+                <p class="text-white font-bold">dr.ahmedrahman@gmail.com</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-2.5">
+              <i data-lucide="calendar" class="w-5 h-5 text-accent shrink-0 mt-0.5"></i>
+              <div>
+                <p class="text-slate-300 text-[10px] uppercase font-bold tracking-wider">Consultation Days</p>
+                <p class="text-white font-bold">Saturday – Thursday</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Copyright Area -->
+      <div class="mt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-300 gap-4">
+        <p>© 2026 Dr. Ahmed Rahman. All Medical Rights Reserved. Designed as a premium responsive clinician portfolio.</p>
+        <div class="flex gap-4">
+          <a href="#" class="hover:text-accent underline">Privacy Policy</a>
+          <a href="#" class="hover:text-accent underline">Terms of Use</a>
+          <a href="#home" class="hover:text-white font-extrabold text-accent uppercase tracking-wider">Back To Top</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- 12. FLOATING & FIXED ELEMENTS -->
+  <!-- ========================================== -->
+  
+  <!-- Floating WhatsApp Call Assistant Button bottom-right -->
+  <a href="https://api.whatsapp.com/send?phone=8801712345678&text=আসসালামু%20আলাইকুম।%20আমি%20ডক্টর%20আহমেদ%20রহমান%20এর%2520অ্যাপয়েন্টমেন্ট%2520সিরিয়াল%2520অনুরোধ%2520করছি।" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 z-[49] flex items-center justify-center bg-[#25D366] text-white w-14 h-14 rounded-full shadow-2xl hover:bg-[#20ba5a] hover:scale-110 active:scale-95 transition-all shadow-emerald-500/35 border border-white/10 group hover:rotate-3" aria-label="WhatsApp Assistant" title="WhatsApp Booking Assistant">
+    <svg class="w-6 h-6 fill-current text-white" viewBox="0 0 24 24">
+      <path d="M20.52 3.449A11.898 11.898 0 0 0 12 0C5.45 0 .1 5.35.1 11.9A11.84 11.84 0 0 0 1.9 17.65L0 24l6.5-1.7a11.84 11.84 0 0 0 5.46 1.35c6.55 0 11.9-5.35 11.9-11.9a11.9 11.9 0 0 0-3.34-8.301zM12 21.8c-2 0-3.96-.53-5.69-1.54l-.4-.24-4.22 1.1 1.13-4.11-.27-.42a9.79 9.79 0 0 1-1.5-5.13C2.05 6.13 6.52 1.66 12 1.66c2.66 0 5.16 1.04 7.04 2.92a9.89 9.89 0 0 1 2.92 7.03c-.01 5.48-4.48 9.95-9.96 9.95zm5.46-7.46c-.3-.15-1.78-.88-2.06-.98-.28-.1-.48-.15-.68.15-.2.3-.77.98-.95 1.18-.18.2-.35.23-.65.08-1.02-.51-1.69-.94-2.36-2.08-.18-.31-.18-.58-.03-.73.14-.14.3-.35.45-.53.15-.18.2-.3.3-.5.1-.2.05-.38-.03-.53-.08-.15-.68-1.64-.93-2.24-.25-.59-.5-.51-.68-.52-.17-.01-.38-.01-.58-.01s-.53.08-.81.38c-.28.3-1.06 1.04-1.06 2.53s1.08 2.93 1.23 3.13c.15.2 2.13 3.25 5.16 4.56.72.31 1.28.5 1.72.64.73.23 1.39.2 1.91.12.58-.09 1.78-.73 2.03-1.43.25-.7.25-1.3.17-1.43-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="absolute right-16 bg-slate-950 text-white font-bold text-[9px] px-3 py-1.5 rounded-lg border border-slate-800 scale-0 origin-right duration-250 group-hover:scale-100 whitespace-nowrap uppercase tracking-wider">WhatsApp Contact</span>
+  </a>
+
+  <!-- Floating Scroll-to-Top Button -->
+  <button id="scroll-to-top" type="button" class="fixed bottom-24 right-6 z-[49] flex items-center justify-center bg-white hover:bg-slate-50 text-slate-800 w-14 h-14 rounded-full shadow-2xl scale-0 transition-all duration-300 border border-slate-200" aria-label="Scroll to top" title="Scroll To Top">
+    <i data-lucide="chevron-up" class="w-6 h-6 text-primary"></i>
+  </button>
+
+  <!-- ========================================== -->
+  <!-- 13. MAIN JAVASCRIPT EXECUTABLE -->
+  <!-- ========================================== -->
+  <script type="module" src="./script.js"></script>
+</body>
+</html>
